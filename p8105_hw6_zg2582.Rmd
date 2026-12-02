@@ -41,4 +41,26 @@ homicide_df =
   select(city_state, resolved, victim_age, victim_race, victim_sex)
 
 sum(is.na(pull(homicide_df, victim_age)))
+## There are 290 people missing data
+```
+
+### Baltimore logistic regression
+
+```{r}
+baltimore_glm =
+  homicide_df |>
+  filter(city_state == "Baltimore, MD") |>
+  glm(resolved ~ victim_age + victim_sex + victim_race, data = _, family = binomial())
+
+baltimore_glm |>
+  broom::tidy() |>
+  filter(term == "victim_sexMale") |>
+  mutate(
+    OR = exp(estimate),
+    ci_lower = exp(estimate - 1.96 * std.error),
+    ci_upper = exp(estimate + 1.96 * std.error)) |>
+  select(term, OR, ci_lower, ci_upper) |>
+  knitr::kable(digits = 3)
+
+## The odds of a homicide being solved for male victims are about 0.426 times the odds for female victims, adjusting for age and race (95% CI: 0.325 to 0.558). Since CI excludes 1, homicides with male victims are significantly less likely to be solved.
 ```
