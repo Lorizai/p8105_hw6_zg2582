@@ -200,3 +200,27 @@ bind_rows(r_squared_ci, beta_ratio_ci) |>
   select(quantity, ci_lower, ci_upper) |>
   knitr::kable(digits = 3)
 ```
+
+# Problem 3
+
+### Load and clean
+```{r message = FALSE, warning = FALSE}
+birthweight_df =
+  read_csv("./data/birthweight.csv") |>
+  janitor::clean_names() |>
+  mutate(
+    babysex = case_match(babysex, 1 ~ "male", 2 ~ "female"),
+    babysex = fct_relevel(babysex, "male"),
+    frace = case_match(
+      frace,
+      1 ~ "White", 2 ~ "Black", 3 ~ "Asian",
+      4 ~ "Puerto Rican", 8 ~ "Other", 9 ~ "Unknown"),
+    frace = fct_infreq(frace),
+    mrace = case_match(
+      mrace,
+      1 ~ "White", 2 ~ "Black", 3 ~ "Asian",
+      4 ~ "Puerto Rican", 8 ~ "Other"),
+    mrace = fct_infreq(mrace),
+    malform = case_match(malform, 0 ~ "absent", 1 ~ "present"),
+    malform = fct_relevel(malform, "absent"))
+```
