@@ -127,11 +127,26 @@ boot_models_df =
 
 ### Extract r-square from each model
 
-```{r bootstrap_r_squared}
+```{r}
 r_squared_df =
   boot_models_df |>
   mutate(glance_results = map(models, broom::glance)) |>
   select(.id, glance_results) |>
   unnest(glance_results) |>
   select(.id, r.squared)
+```
+
+### beta ratio from each model
+
+```{r }
+beta_ratio_df =
+  boot_models_df |>
+  mutate(results = map(models, broom::tidy)) |>
+  select(.id, results) |>
+  unnest(results) |>
+  select(.id, term, estimate) |>
+  pivot_wider(
+    names_from = term,
+    values_from = estimate) |>
+  mutate(beta_ratio = tmin / prcp)
 ```
