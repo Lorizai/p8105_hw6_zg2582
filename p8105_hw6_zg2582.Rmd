@@ -125,4 +125,13 @@ boot_models_df =
     models = map(strap, \(df) lm(tmax ~ tmin + prcp, data = df)))
 ```
 
-### 
+### Extract r-square from each model
+
+```{r bootstrap_r_squared}
+r_squared_df =
+  boot_models_df |>
+  mutate(glance_results = map(models, broom::glance)) |>
+  select(.id, glance_results) |>
+  unnest(glance_results) |>
+  select(.id, r.squared)
+```
