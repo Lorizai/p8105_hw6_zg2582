@@ -150,3 +150,31 @@ beta_ratio_df =
     values_from = estimate) |>
   mutate(beta_ratio = tmin / prcp)
 ```
+
+### Plot distributions
+
+```{r}
+r_squared_plot =
+  r_squared_df |>
+  ggplot(aes(x = r.squared)) +
+  geom_density() +
+  labs(
+    title = "Bootstrap distribution of r²",
+    x = "Estimated r²",
+    y = "Density")
+
+ratio_limits = quantile(pull(beta_ratio_df, beta_ratio), c(0.025, 0.975))
+
+beta_ratio_df |>
+  filter(
+    beta_ratio >= ratio_limits[1],
+    beta_ratio <= ratio_limits[2]) |>
+  ggplot(aes(x = beta_ratio)) +
+  geom_density() +
+  labs(
+    title = "Bootstrap distribution of β1 / β2 (middle 95% shown)",
+    x = "Estimated β1 / β2 (tmin / prcp coefficients)",
+    y = "Density")
+
+# The bootstrap distribution of ratio is heavy tailed, the plot shows only the middle 95% of estimates. Most estimates are negative.There is a gap near zero.
+```
