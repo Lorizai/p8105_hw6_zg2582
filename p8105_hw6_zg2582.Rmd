@@ -101,3 +101,16 @@ city_or_df |>
 
 ## For most cities, OR is below 1, so homicides with male victims are less likely to be solved than those with female victims, adjusting for age and race. Many CIs cross 1, so the difference is not statistically significant. But for cities such as New York and Baltimore have CIs excluding 1, and they are statistically significant.
 ```
+
+# Problem 2
+
+### Import the data
+
+```{r}
+data("weather_df")
+
+central_park_df =
+  weather_df |>
+  filter(name == "CentralPark_NY") |>
+  select(tmax, tmin, prcp)
+```
