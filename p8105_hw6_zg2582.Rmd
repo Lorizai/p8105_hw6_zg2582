@@ -178,3 +178,25 @@ beta_ratio_df |>
 
 # The bootstrap distribution of ratio is heavy tailed, the plot shows only the middle 95% of estimates. Most estimates are negative.There is a gap near zero.
 ```
+
+### 95% CIs
+
+```{r}
+r_squared_ci =
+  r_squared_df |>
+  summarize(
+    ci_lower = quantile(r.squared, 0.025),
+    ci_upper = quantile(r.squared, 0.975)) |>
+  mutate(quantity = "r²")
+
+beta_ratio_ci =
+  beta_ratio_df |>
+  summarize(
+    ci_lower = quantile(beta_ratio, 0.025),
+    ci_upper = quantile(beta_ratio, 0.975)) |>
+  mutate(quantity = "β1 / β2")
+
+bind_rows(r_squared_ci, beta_ratio_ci) |>
+  select(quantity, ci_lower, ci_upper) |>
+  knitr::kable(digits = 3)
+```
