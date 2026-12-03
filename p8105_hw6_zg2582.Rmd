@@ -223,4 +223,20 @@ birthweight_df =
     mrace = fct_infreq(mrace),
     malform = case_match(malform, 0 ~ "absent", 1 ~ "present"),
     malform = fct_relevel(malform, "absent"))
+
+sum(is.na(birthweight_df))
+```
+
+### Hypothesized model
+```{r}
+proposed_model =
+  lm(bwt ~ bhead + blength + gaweeks + babysex + delwt + mrace + smoken + fincome,
+     data = birthweight_df)
+
+proposed_model |>
+  broom::tidy() |>
+  select(term, estimate, p.value) |>
+  knitr::kable(digits = 3)
+
+# The model proposed is based on a hypothesis that babies with a larger head circumference and length, longer gestational age, are expected to weigh more. I also included sex and maternal factors known, and family income as a proxy for SES.
 ```
